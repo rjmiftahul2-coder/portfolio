@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  /* ============================================================
+     Project data — edit this array to add new projects.
+     Categories: business | landing | ecommerce | portfolio | experiment
+     Mark demo projects clearly in the `badge` field.
+     ============================================================ */
   const projects = [
     {
       id: "lumen-cafe",
@@ -104,18 +109,30 @@
     }
   ];
 
+  /* ============================================================
+     Skills — edit to match reality
+     ============================================================ */
   const skills = [
     "HTML", "CSS", "JavaScript", "Responsive Web Design",
     "UI/UX Principles", "Git & GitHub", "AI-Assisted Development",
     "Website Testing & Debugging"
   ];
 
+  /* ============================================================
+     Availability badge — set to false to hide claim
+     ============================================================ */
   const isAvailable = true;
   const availabilityLabel = "Available for new projects";
 
+  /* ============================================================
+     DOM refs
+     ============================================================ */
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
+  /* ============================================================
+     Init
+     ============================================================ */
   function init() {
     renderYear();
     renderSkills();
@@ -144,16 +161,26 @@
     const badge = $("#availabilityBadge");
     const text = $("#availabilityText");
     if (!badge || !text) return;
-    if (!isAvailable) { badge.hidden = true; return; }
+    if (!isAvailable) {
+      badge.hidden = true;
+      return;
+    }
     text.textContent = availabilityLabel;
   }
 
+  /* ============================================================
+     Projects
+     ============================================================ */
   function renderProjects(filter) {
     const grid = $("#projectGrid");
     const empty = $("#emptyState");
     if (!grid) return;
     const list = filter === "all" ? projects : projects.filter(p => p.category === filter);
-    if (list.length === 0) { grid.innerHTML = ""; if (empty) empty.hidden = false; return; }
+    if (list.length === 0) {
+      grid.innerHTML = "";
+      if (empty) empty.hidden = false;
+      return;
+    }
     if (empty) empty.hidden = true;
     grid.innerHTML = list.map(p => `
       <article class="project-card reveal" data-id="${escapeAttr(p.id)}" tabindex="0" role="button" aria-label="Open ${escapeAttr(p.title)}">
@@ -173,17 +200,30 @@
         </div>
       </article>
     `).join("");
+    // trigger reveal
     requestAnimationFrame(() => {
       $$(".project-card.reveal", grid).forEach((el, i) => {
         setTimeout(() => el.classList.add("in"), i * 60);
       });
     });
+    // click handlers
     $$(".view-project", grid).forEach(btn => {
-      btn.addEventListener("click", (e) => { e.stopPropagation(); openProject(btn.dataset.id); });
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openProject(btn.dataset.id);
+      });
     });
     $$(".project-card", grid).forEach(card => {
-      card.addEventListener("click", (e) => { if (e.target.closest("a, button")) return; openProject(card.dataset.id); });
-      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(card.dataset.id); } });
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        openProject(card.dataset.id);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProject(card.dataset.id);
+        }
+      });
     });
   }
 
@@ -198,13 +238,19 @@
     bar.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
-      $$(".filter-btn", bar).forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+      $$(".filter-btn", bar).forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       renderProjects(btn.dataset.filter);
     });
   }
 
+  /* ============================================================
+     Modal case study
+     ============================================================ */
   function openProject(id) {
     const p = projects.find(x => x.id === id);
     if (!p) return;
@@ -216,12 +262,30 @@
       <p class="modal-cat">${escapeHtml(categoryLabel(p.category))}</p>
       <h2 id="modalTitle">${escapeHtml(p.title)}</h2>
       <div class="modal-hero"><div class="modal-hero-fallback">${escapeHtml(p.title.charAt(0))}</div></div>
-      <div class="modal-section"><h3>Overview</h3><p>${escapeHtml(p.overview)}</p></div>
-      <div class="modal-section"><h3>Problem / Goal</h3><p>${escapeHtml(p.problem)}</p></div>
-      <div class="modal-section"><h3>Design Approach</h3><p>${escapeHtml(p.approach)}</p></div>
-      <div class="modal-section"><h3>Features</h3><ul>${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul></div>
-      <div class="modal-section"><h3>Responsive Design</h3><p>${escapeHtml(p.responsive)}</p></div>
-      <div class="modal-section"><h3>Technologies Used</h3><div class="modal-tech">${p.tech.map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}</div></div>
+      <div class="modal-section">
+        <h3>Overview</h3>
+        <p>${escapeHtml(p.overview)}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Problem / Goal</h3>
+        <p>${escapeHtml(p.problem)}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Design Approach</h3>
+        <p>${escapeHtml(p.approach)}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Features</h3>
+        <ul>${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul>
+      </div>
+      <div class="modal-section">
+        <h3>Responsive Design</h3>
+        <p>${escapeHtml(p.responsive)}</p>
+      </div>
+      <div class="modal-section">
+        <h3>Technologies Used</h3>
+        <div class="modal-tech">${p.tech.map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}</div>
+      </div>
       <div class="modal-actions">
         ${p.live ? `<a class="btn btn-primary" href="${escapeAttr(p.live)}" target="_blank" rel="noopener">Live Website</a>` : `<span class="btn btn-ghost" style="opacity:0.6;cursor:default;">Live link not available</span>`}
         <button class="btn btn-ghost" id="modalBack">Back to portfolio</button>
@@ -246,9 +310,14 @@
     const backdrop = $("#modalBackdrop");
     if (close) close.addEventListener("click", closeModal);
     if (backdrop) backdrop.addEventListener("click", closeModal);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
   }
 
+  /* ============================================================
+     Nav
+     ============================================================ */
   function setupNav() {
     const toggle = $("#navToggle");
     const links = $("#navLinks");
@@ -264,6 +333,7 @@
         });
       });
     }
+    // smooth anchor scroll with header offset
     $$('a[href^="#"]').forEach(a => {
       a.addEventListener("click", (e) => {
         const id = a.getAttribute("href");
@@ -278,17 +348,29 @@
     });
   }
 
+  /* ============================================================
+     Reveal on scroll
+     ============================================================ */
   function setupReveal() {
     const els = $$(".reveal");
-    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(e => e.classList.add("in"));
+      return;
+    }
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     els.forEach(el => io.observe(el));
   }
 
+  /* ============================================================
+     Contact form validation
+     ============================================================ */
   function setupForm() {
     const form = $("#contactForm");
     if (!form) return;
@@ -296,8 +378,15 @@
     const btn = $("#submitBtn");
     const btnText = btn.querySelector(".btn-text");
     const spinner = btn.querySelector(".btn-spinner");
-    function showError(id, msg) { const el = $("#" + id); if (el) el.textContent = msg; }
-    function clearErrors() { ["nameError", "emailError", "projectTypeError", "detailsError"].forEach(id => showError(id, "")); }
+
+    function showError(id, msg) {
+      const el = $("#" + id);
+      if (el) el.textContent = msg;
+    }
+    function clearErrors() {
+      ["nameError", "emailError", "projectTypeError", "detailsError"].forEach(id => showError(id, ""));
+    }
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       clearErrors();
@@ -306,33 +395,64 @@
       const email = $("#email").value.trim();
       const type = $("#projectType").value;
       const details = $("#details").value.trim();
+
       if (!name) { showError("nameError", "Please enter your name."); ok = false; }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("emailError", "Please enter a valid email."); ok = false; }
       if (!type) { showError("projectTypeError", "Please select a project type."); ok = false; }
       if (!details || details.length < 10) { showError("detailsError", "Please add at least a few details."); ok = false; }
+
       if (!ok) return;
+
+      // No backend configured — show honest message
       btn.disabled = true;
       btnText.hidden = true;
       spinner.hidden = false;
-      setTimeout(() => {
+      const endpoint = form.getAttribute("action") || "";
+      if (endpoint.indexOf("YOUR_FORM_ID") !== -1) {
         btn.disabled = false;
         btnText.hidden = false;
         spinner.hidden = true;
         if (status) {
-          status.textContent = "Thanks! This form is not yet connected to an email service. Please email me directly or set up Formspree/Web3Forms. See README.";
+          status.textContent = "Formspree is not configured yet. Replace YOUR_FORM_ID in index.html (see README).";
           status.className = "form-status error";
         }
-        form.reset();
-      }, 700);
+        return;
+      }
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      }).then((res) => {
+        btn.disabled = false;
+        btnText.hidden = false;
+        spinner.hidden = true;
+        if (res.ok) {
+          if (status) { status.textContent = "Thanks! Your message was sent. I'll get back to you soon."; status.className = "form-status success"; }
+          form.reset();
+        } else {
+          if (status) { status.textContent = "Something went wrong. Please email me directly."; status.className = "form-status error"; }
+        }
+      }).catch(() => {
+        btn.disabled = false;
+        btnText.hidden = false;
+        spinner.hidden = true;
+        if (status) { status.textContent = "Network error. Please email me directly."; status.className = "form-status error"; }
+      });
     });
   }
 
+  /* ============================================================
+     Back to top
+     ============================================================ */
   function setupBackToTop() {
     const btn = $("#backToTop");
     if (!btn) return;
     btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
+  /* ============================================================
+     Utils
+     ============================================================ */
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }

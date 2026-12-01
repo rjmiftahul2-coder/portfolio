@@ -1,4 +1,4 @@
-# Freelance Web Developer Portfolio
+# Synchron X MWD — Freelance Web Developer Portfolio
 
 A premium, responsive portfolio website for a freelance web developer. Built with plain HTML, CSS, and JavaScript — no build step required.
 
@@ -8,7 +8,7 @@ A premium, responsive portfolio website for a freelance web developer. Built wit
 - Sticky responsive navbar with mobile menu
 - Hero with availability badge (editable)
 - Project gallery with category filtering and modal case studies
-- Services, About, Skills & Workflow sections
+- Services, About, Skills & Workflow, FAQ sections
 - Contact form with validation (ready to connect to a real email service)
 - Scroll-reveal animations respecting `prefers-reduced-motion`
 - Accessible: semantic HTML, keyboard navigation, focus states, ARIA
@@ -27,7 +27,7 @@ A premium, responsive portfolio website for a freelance web developer. Built wit
 ## Customizing
 
 ### Brand / name
-Replace `[Your Name]` and the `YN` logo initials in `index.html` with your real name/brand.
+Brand: Synchron X MWD. Logo initials: SX. Update in `index.html` if rebranding.
 
 ### Projects
 Edit the `projects` array at the top of `script.js`. Each entry supports: `id`, `title`, `category`, `badge`, `description`, `tech`, `overview`, `problem`, `approach`, `features`, `responsive`, `live`. Categories: `business`, `landing`, `ecommerce`, `portfolio`, `experiment`.

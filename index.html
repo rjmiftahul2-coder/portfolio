@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -269,6 +270,7 @@
               <option>$300 – $700</option>
               <option>$700+</option>
             </select>
+            <span class="field-error" id="budgetError"></span>
           </div>
           <div class="form-row">
             <label for="details">Project details</label>
@@ -294,16 +296,9 @@
         <p>Building clean, modern websites for businesses and individuals.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="footer-social">
         <a href="https://github.com/rjmiftahul2-coder" target="_blank" rel="noopener" aria-label="GitHub">Gh</a>
         <a href="https://fiverr.com" target="_blank" rel="noopener" aria-label="Fiverr">Fv</a>
-      </div>
+      </nav>
       <div class="footer-bottom">
         <p>&copy; <span id="year"></span> Synchron X MWD. All rights reserved.</p>
         <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>

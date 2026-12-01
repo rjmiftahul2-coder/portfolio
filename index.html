@@ -13,6 +13,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- PAGE INTRO -->
+  <div class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-logo">SX<span class="logo-dot">.</span></span>
+      <span class="loader-bar"><span class="loader-bar-fill"></span></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
   <header class="site-header">
     <nav class="nav container" aria-label="Primary">
       <a class="logo" href="#top" aria-label="Home">SX<span class="logo-dot">.</span></a>
@@ -29,7 +38,9 @@
       <a class="nav-cta" href="#contact">Let's Talk</a>
     </nav>
   </header>
+
   <main id="top">
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-content">
@@ -61,6 +72,8 @@
         </div>
       </div>
     </section>
+
+    <!-- WORK / PORTFOLIO -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-head">
@@ -68,6 +81,7 @@
           <h2>Projects I've built &amp; refined</h2>
           <p class="section-lead">A curated collection of websites and UI concepts. Each one is reviewed, tested, and polished for real-world use.</p>
         </div>
+
         <div class="filter-bar" id="filterBar" role="tablist" aria-label="Project categories">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
           <button class="filter-btn" data-filter="business" role="tab" aria-selected="false">Business</button>
@@ -76,12 +90,15 @@
           <button class="filter-btn" data-filter="portfolio" role="tab" aria-selected="false">Portfolio</button>
           <button class="filter-btn" data-filter="experiment" role="tab" aria-selected="false">UI Experiments</button>
         </div>
+
         <div class="project-grid" id="projectGrid"></div>
         <div class="empty-state" id="emptyState" hidden>
           <p>No projects in this category yet. New work is added regularly.</p>
         </div>
       </div>
     </section>
+
+    <!-- SERVICES -->
     <section id="services" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -123,12 +140,15 @@
         </div>
       </div>
     </section>
+
+    <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container about-grid">
         <div class="about-text">
           <p class="eyebrow">About</p>
           <h2>A web developer focused on clean, professional results</h2>
           <p>I build clean, modern, and user-friendly websites for businesses and individuals. Every project is carefully reviewed for design quality, responsiveness, and performance before delivery. My goal is to create websites that look professional, work smoothly, and meet the client's actual requirements.</p>
+
         </div>
         <div class="about-card">
           <div class="about-avatar" aria-hidden="true">SX</div>
@@ -141,6 +161,8 @@
         </div>
       </div>
     </section>
+
+    <!-- SKILLS & WORKFLOW -->
     <section id="skills" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -150,6 +172,7 @@
         <div class="skills-layout">
           <div class="skills-block">
             <h3>Skills</h3>
+  
             <div class="skill-tags" id="skillTags"></div>
           </div>
           <div class="workflow-block">
@@ -165,6 +188,8 @@
         </div>
       </div>
     </section>
+
+    <!-- FAQ -->
     <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -204,6 +229,8 @@
         </div>
       </div>
     </section>
+
+    <!-- CONTACT -->
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="contact-info">
@@ -267,6 +294,8 @@
       </div>
     </section>
   </main>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -281,15 +310,17 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="footer-social">
-        <a href="https://github.com/rjmiftahul2-coder" target="_blank" rel="noopener" aria-label="GitHub">Gh</a>
+                  <a href="https://github.com/rjmiftahul2-coder" target="_blank" rel="noopener" aria-label="GitHub">Gh</a>
         <a href="https://fiverr.com" target="_blank" rel="noopener" aria-label="Fiverr">Fv</a>
       </div>
       <div class="footer-bottom">
-        <p>&copy; <span id="year"></span> Synchron X MWD. All rights reserved.</p>
+                  <p>&copy; <span id="year"></span> Synchron X MWD. All rights reserved.</p>
         <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
       </div>
     </div>
   </footer>
+
+  <!-- PROJECT MODAL -->
   <div class="modal" id="projectModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-panel">
@@ -297,6 +328,7 @@
       <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
+
   <script src="script.js" defer></script>
 </body>
 </html>

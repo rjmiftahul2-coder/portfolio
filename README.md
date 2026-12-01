@@ -41,7 +41,7 @@ Edit the `skills` array in `script.js`. Only list skills you actually use.
 In `script.js`, set `isAvailable = false` to hide the availability claim, or edit `availabilityLabel`.
 
 ### Contact links
-Replace `hello@example.com`, Fiverr, and GitHub URLs in `index.html`.
+Replace email, Fiverr, and GitHub URLs in `index.html`.
 
 ### Contact form (email)
 The form validates but does not send until connected. To enable real email delivery, choose one:

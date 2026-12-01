@@ -129,6 +129,7 @@
      ============================================================ */
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+  let lastFocused = null;
 
   /* ============================================================
      Init
@@ -183,7 +184,7 @@
     }
     if (empty) empty.hidden = true;
     grid.innerHTML = list.map(p => `
-      <article class="project-card reveal" data-id="${escapeAttr(p.id)}" tabindex="0" role="button" aria-label="Open ${escapeAttr(p.title)}">
+      <article class="project-card reveal" data-id="${escapeAttr(p.id)}">
         <div class="project-thumb">
           <div class="project-thumb-fallback">${escapeHtml(p.title.charAt(0))}</div>
           <span class="project-badge">${escapeHtml(p.badge)}</span>
@@ -218,12 +219,6 @@
         if (e.target.closest("a, button")) return;
         openProject(card.dataset.id);
       });
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openProject(card.dataset.id);
-        }
-      });
     });
   }
 
@@ -240,10 +235,10 @@
       if (!btn) return;
       $$(".filter-btn", bar).forEach(b => {
         b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
+        b.setAttribute("aria-pressed", "false");
       });
       btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      btn.setAttribute("aria-pressed", "true");
       renderProjects(btn.dataset.filter);
     });
   }
@@ -291,10 +286,13 @@
         <button class="btn btn-ghost" id="modalBack">Back to portfolio</button>
       </div>
     `;
+    lastFocused = document.activeElement;
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     $("#modalBack").addEventListener("click", closeModal);
+    const closeBtn = $("#modalClose");
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeModal() {
@@ -303,6 +301,8 @@
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    lastFocused = null;
   }
 
   function setupModal() {
@@ -413,7 +413,7 @@
         btnText.hidden = false;
         spinner.hidden = true;
         if (status) {
-          status.textContent = "Formspree is not configured yet. Replace YOUR_FORM_ID in index.html (see README).";
+          status.textContent = "The form isn't connected yet — please email me directly at rjmiftahul3@gmail.com.";
           status.className = "form-status error";
         }
         return;

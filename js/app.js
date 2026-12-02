@@ -460,8 +460,21 @@ function revealScan(scope) {
   );
   if (!elements.length) return;
 
+  // Reveal anything already on screen synchronously, so sections never
+  // stay blank while waiting for the observer or the safety net.
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  elements.forEach((element) => {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < viewportHeight && rect.bottom > 0) {
+      element.classList.add("is-in");
+    }
+  });
+
+  const remaining = elements.filter((element) => !element.classList.contains("is-in"));
+  if (!remaining.length) return;
+
   if (!("IntersectionObserver" in window)) {
-    elements.forEach((element) => element.classList.add("is-in"));
+    remaining.forEach((element) => element.classList.add("is-in"));
     return;
   }
 
@@ -478,7 +491,7 @@ function revealScan(scope) {
     );
   }
 
-  elements.forEach((element, index) => {
+  remaining.forEach((element, index) => {
     element.style.transitionDelay = `${Math.min(index, 4) * 50}ms`;
     revealObserver.observe(element);
   });
@@ -494,7 +507,103 @@ function setupReveal() {
 
   window.setTimeout(() => {
     $$(".reveal").forEach((element) => element.classList.add("is-in"));
-  }, 2500);
+  }, 1500);
+
+  // Re-check reveals when the viewport changes (e.g. switching to desktop),
+  // so resized layouts cannot leave sections invisible.
+  let revealResizeTimer = null;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(revealResizeTimer);
+    revealResizeTimer = window.setTimeout(() => revealScan(document), 120);
+  });
+}
+
+/* ============================================================
+   Contact form — honest, client-side only (opens email client)
+   ============================================================ */
+
+function setupContactForm() {
+  const form = $("#contactForm");
+  if (!form) return;
+  const emailInput = $("#cf-email");
+  const messageInput = $("#cf-message");
+  const emailError = $("#cf-email-error");
+  const messageError = $("#cf-message-error");
+  const submit = $("#cf-submit");
+  const status = $("#cf-status");
+
+  function showError(node, text) {
+    if (!node) return;
+    node.textContent = text;
+    node.hidden = false;
+  }
+  function clearError(node) {
+    if (!node) return;
+    node.textContent = "";
+    node.hidden = true;
+  }
+
+  function validate() {
+    let ok = true;
+    clearError(emailError);
+    clearError(messageError);
+    const email = (emailInput.value || "").trim();
+    const message = (messageInput.value || "").trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError(emailError, "Please enter a valid email address.");
+      ok = false;
+    }
+    if (message.length < 10) {
+      showError(messageError, "Please write at least a few words.");
+      ok = false;
+    }
+    return ok;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (status) {
+      status.textContent = "";
+      status.classList.remove("is-error", "is-success");
+    }
+    if (!validate()) return;
+
+    const honeypot = $("#cf-website");
+    if (honeypot && honeypot.value.trim() !== "") {
+      // Silent drop for bots; no fake success.
+      return;
+    }
+
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Opening…";
+    }
+
+    const name = ($("#cf-name").value || "").trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
+    const subject = encodeURIComponent(
+      `Project enquiry${name ? ` — ${name}` : ""}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name || "(not given)"}\nEmail: ${email}\n\n${message}`
+    );
+    const mailto = `mailto:rjmiftahul3@gmail.com?subject=${subject}&body=${body}`;
+
+    window.location.href = mailto;
+
+    window.setTimeout(() => {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = "Send message";
+      }
+      if (status) {
+        status.textContent =
+          "Your email app should open with a draft. If it didn't, email rjmiftahul3@gmail.com directly.";
+        status.classList.add("is-success");
+      }
+    }, 600);
+  });
 }
 
 /* ============================================================
@@ -526,6 +635,7 @@ async function init() {
   setupNav();
   setupScrollSpy();
   setupReveal();
+  setupContactForm();
   setupFooter();
 
   let createGallery = null;

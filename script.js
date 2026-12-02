@@ -2,461 +2,408 @@
   "use strict";
 
   /* ============================================================
-     Project data — edit this array to add new projects.
+     Project data — edit this array to add or update a build.
      Categories: business | landing | ecommerce | portfolio | experiment
-     Mark demo projects clearly in the `badge` field.
+     Demo builds must keep a `status` line that says they are not client work.
      ============================================================ */
   const projects = [
     {
       id: "lumen-cafe",
       title: "Lumen Café",
       category: "business",
-      badge: "Concept Project",
-      description: "A warm, inviting website for a local coffee shop — menu, story, and contact in one place.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      overview: "A concept website for an independent café, designed to feel warm and approachable while staying fast and accessible.",
-      problem: "The café had no online presence. Customers couldn't find the menu, hours, or location without calling.",
-      approach: "Built a single-page site with clear sections: hero with daily special, menu grid, about story, and contact/location. Mobile-first, with smooth scroll and readable typography.",
+      type: "Café website · concept",
+      status: "Concept build — no live site",
+      tag: "Concept",
+      problem:
+        "A small café had no web presence: the menu, opening hours and location only existed on a phone. The brief was to make those three things findable in under five seconds.",
+      approach:
+        "One page, ordered by what a visitor needs first: today's special, the menu, then the story and the address. Type and spacing carry the brand instead of photography, so the page still looks intentional on a slow connection.",
       features: [
-        "Responsive menu grid with categories",
-        "Click-to-call and map link",
-        "Daily special banner",
-        "Accessible color contrast",
-        "Fast load with optimized images"
+        "Menu grouped by course, not by item",
+        "Phone and map links above the fold",
+        "Daily special as a single line of text",
+        "Contrast checked on every colour pair",
+        "No images above 120KB"
       ],
-      responsive: "Tested from 320px to 1440px. Menu collapses to a single column on mobile; navigation becomes a hamburger menu.",
-      live: null
+      tech: ["HTML", "CSS", "Vanilla JS"],
+      screens: "Menu grid: 3 columns → 2 → 1. Navigation collapses to a menu at 720px."
     },
     {
       id: "orbit-saas",
       title: "Orbit — SaaS Landing",
       category: "landing",
-      badge: "Concept Project",
-      description: "A conversion-focused landing page for a fictional productivity SaaS with feature highlights and pricing.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      overview: "A landing page concept for a productivity tool, built to communicate value quickly and guide visitors toward signup.",
-      problem: "The product needed a clear, single-page story: what it does, who it's for, and why it's better — without overwhelming visitors.",
-      approach: "Hero with a strong value proposition, feature sections with icons, social proof placeholder, pricing tiers, and a clear CTA. Restrained animations on scroll.",
+      type: "Product landing page · concept",
+      status: "Concept build — no live site",
+      tag: "Concept",
+      problem:
+        "A fictional productivity tool needed to explain itself on one screen: what it does, who it is for, and what happens when you click. The risk with this kind of page is feature soup.",
+      approach:
+        "A single promise in the hero, three features with plain-language headings, then pricing and an FAQ that answers the objections. Mock screenshots were replaced with typographic sections, which forced the copy to carry the argument.",
       features: [
-        "Sticky navigation with CTA",
-        "Feature grid with icons",
-        "Pricing comparison table",
-        "FAQ accordion",
-        "Scroll-triggered reveals"
+        "Sticky header with one call to action",
+        "Feature list readable without icons",
+        "Pricing table that stacks on mobile",
+        "FAQ built with native details/summary",
+        "Reveal motion limited to one pattern"
       ],
-      responsive: "Fully responsive. Pricing table becomes stacked cards on mobile. Navigation collapses to drawer.",
-      live: null
+      tech: ["HTML", "CSS", "Vanilla JS"],
+      screens: "Pricing table becomes three stacked panels below 820px. Hero copy re-breaks to three lines at 390px."
     },
     {
       id: "market-stall",
       title: "Market Stall UI",
       category: "ecommerce",
-      badge: "Concept Project",
-      description: "An e-commerce storefront concept for a small handmade-goods shop — product grid, filters, and cart UI.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      overview: "A storefront UI concept focusing on product discovery, filtering, and a clean cart experience.",
-      problem: "Small shops need a simple, trustworthy storefront that doesn't require a complex backend to look professional.",
-      approach: "Product grid with category filters, product detail modal, and a cart sidebar. All state managed in vanilla JS. Clear empty states and loading placeholders.",
+      type: "Storefront interface · concept",
+      status: "Concept build — no live site",
+      tag: "Concept",
+      problem:
+        "Small handmade sellers need a storefront that feels trustworthy without a full commerce backend. The concept covers browsing, filtering and a cart, all in the browser.",
+      approach:
+        "A dense product grid with categories and a persistent cart drawer. State lives in a small object, so the cart survives filtering and closing the drawer. Empty and loading states were designed first, not last.",
       features: [
-        "Category filtering",
-        "Product detail modal",
-        "Cart sidebar with quantity controls",
-        "Empty cart state",
-        "Responsive product grid"
+        "Category filters with a real count",
+        "Product detail panel",
+        "Cart drawer with quantity controls",
+        "Designed empty cart state",
+        "Keyboard-operable filter row"
       ],
-      responsive: "Grid adapts from 4 columns to 1. Cart becomes a full-screen overlay on mobile.",
-      live: null
+      tech: ["HTML", "CSS", "Vanilla JS"],
+      screens: "Product grid: 4 → 2 → 1 column. Cart drawer becomes a full-height overlay on phones."
     },
     {
       id: "studio-portfolio",
       title: "Studio Portfolio",
       category: "portfolio",
-      badge: "Concept Project",
-      description: "A minimal, image-forward portfolio template for a designer or photographer.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      overview: "A minimal portfolio concept with large imagery, generous whitespace, and subtle transitions.",
-      problem: "Creative professionals need a portfolio that puts work first without distracting UI chrome.",
-      approach: "Full-bleed project images, minimal navigation, smooth page transitions, and a contact section. Dark theme with a single accent.",
+      type: "Portfolio layout · concept",
+      status: "Concept build — no live site",
+      tag: "Concept",
+      problem:
+        "A photographer's work needs room. Most portfolio templates fill the page with chrome — badges, counters, animated intros — and the images end up as thumbnails.",
+      approach:
+        "A quiet layout: two type sizes, one accent, and image blocks that run at their own proportions instead of a forced grid. Navigation is a single line and the contact block is plain text.",
       features: [
-        "Full-bleed image grid",
-        "Lightbox preview",
-        "Smooth page transitions",
-        "Minimal navigation",
-        "Contact form"
+        "Full-bleed project blocks",
+        "No hover effects on the images themselves",
+        "Lightbox opens from the caption",
+        "Contact details as text, not icons",
+        "Caption typography kept at body size"
       ],
-      responsive: "Images resize gracefully. Grid becomes single column on mobile with larger tap targets.",
-      live: null
+      tech: ["HTML", "CSS", "Vanilla JS"],
+      screens: "Two-column image flow collapses to one column at 720px, with captions stacked under each block."
     },
     {
       id: "motion-lab",
       title: "Motion Lab",
       category: "experiment",
-      badge: "UI Experiment",
-      description: "A playground of micro-interactions, hover effects, and scroll-triggered animations.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      overview: "An experimental page exploring restrained, purposeful motion and interaction patterns.",
-      problem: "Motion should enhance usability, not distract. This experiment tests which interactions feel premium vs. excessive.",
-      approach: "Collection of small interaction demos: hover states, scroll reveals, button feedback, and card tilts. Each respects prefers-reduced-motion.",
+      type: "Interaction study · concept",
+      status: "Self-initiated experiment",
+      tag: "Experiment",
+      problem:
+        "A test bed for one question: which interactions make a page feel responsive, and which ones just make it slower? Everything here is built with CSS first.",
+      approach:
+        "Small isolated demos — hover states, press feedback, scroll reveals, a card tilt — each with a note on what it costs in performance and when it should not be used.",
       features: [
-        "Hover micro-interactions",
-        "Scroll-triggered reveals",
-        "Button press feedback",
-        "Card tilt effect",
-        "Reduced-motion support"
+        "Press states that survive touch",
+        "Scroll reveals capped at 200ms",
+        "Tilt disabled on touch devices",
+        "Full prefers-reduced-motion fallback",
+        "No animation libraries"
       ],
-      responsive: "Effects scale down on mobile. Tilt disabled on touch devices.",
-      live: null
+      tech: ["CSS", "Vanilla JS"],
+      screens: "Motion effects drop out entirely with reduced motion enabled; tilt is disabled below 900px."
     }
   ];
 
   /* ============================================================
-     Skills — edit to match reality
-     ============================================================ */
-  const skills = [
-    "HTML", "CSS", "JavaScript", "Responsive Web Design",
-    "UI/UX Principles", "Git & GitHub", "AI-Assisted Development",
-    "Website Testing & Debugging"
-  ];
-
-  /* ============================================================
-     Availability badge — set to false to hide claim
-     ============================================================ */
-  const isAvailable = true;
-  const availabilityLabel = "Available for new projects";
-
-  /* ============================================================
-     DOM refs
+     Helpers
      ============================================================ */
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
-  let lastFocused = null;
 
-  /* ============================================================
-     Init
-     ============================================================ */
-  function init() {
-    renderYear();
-    renderSkills();
-    renderProjects("all");
-    setupFilters();
-    setupNav();
-    setupReveal();
-    setupModal();
-    setupForm();
-    setupBackToTop();
-    setupAvailability();
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function renderYear() {
-    const el = $("#year");
-    if (el) el.textContent = new Date().getFullYear();
-  }
-
-  function renderSkills() {
-    const container = $("#skillTags");
-    if (!container) return;
-    container.innerHTML = skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join("");
-  }
-
-  function setupAvailability() {
-    const badge = $("#availabilityBadge");
-    const text = $("#availabilityText");
-    if (!badge || !text) return;
-    if (!isAvailable) {
-      badge.hidden = true;
-      return;
-    }
-    text.textContent = availabilityLabel;
-  }
+  const revealTargets = () =>
+    $$(".section-head, .pull, .about-cols, .facts, .service, .step, .faq-head, .faq-list, .contact-title, .mail-big, .contact-grid, .filters");
 
   /* ============================================================
      Projects
      ============================================================ */
-  function renderProjects(filter) {
-    const grid = $("#projectGrid");
-    const empty = $("#emptyState");
-    if (!grid) return;
-    const list = filter === "all" ? projects : projects.filter(p => p.category === filter);
-    if (list.length === 0) {
-      grid.innerHTML = "";
-      if (empty) empty.hidden = false;
-      return;
-    }
-    if (empty) empty.hidden = true;
-    grid.innerHTML = list.map(p => `
-      <article class="project-card reveal" data-id="${escapeAttr(p.id)}">
-        <div class="project-thumb">
-          <div class="project-thumb-fallback">${escapeHtml(p.title.charAt(0))}</div>
-          <span class="project-badge">${escapeHtml(p.badge)}</span>
-        </div>
-        <div class="project-body">
-          <p class="project-cat">${escapeHtml(categoryLabel(p.category))}</p>
-          <h3 class="project-title">${escapeHtml(p.title)}</h3>
-          <p class="project-desc">${escapeHtml(p.description)}</p>
-          <div class="project-tech">${p.tech.map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}</div>
-          <div class="project-actions">
-            <button class="btn btn-primary view-project" data-id="${escapeAttr(p.id)}">View Project</button>
-            ${p.live ? `<a class="btn btn-ghost" href="${escapeAttr(p.live)}" target="_blank" rel="noopener">Live Website</a>` : ""}
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function projectMarkup(project, index) {
+    const id = escapeHtml(project.id);
+    const panelId = `panel-${id}`;
+    const buttonId = `project-${id}`;
+
+    return `
+      <article class="project">
+        <h3 class="project-h">
+          <button class="project-toggle" type="button" id="${buttonId}"
+                  aria-expanded="false" aria-controls="${panelId}">
+            <span class="p-index">${pad(index + 1)}</span>
+            <span class="p-main">
+              <span class="p-title">${escapeHtml(project.title)}</span>
+              <span class="p-type">${escapeHtml(project.type)}</span>
+            </span>
+            <span class="p-status">${escapeHtml(project.tag)}</span>
+            <span class="p-arrow" aria-hidden="true">+</span>
+          </button>
+        </h3>
+        <div class="project-panel" id="${panelId}" role="region"
+             aria-labelledby="${buttonId}" hidden>
+          <div class="panel-body">
+            <div class="panel-block">
+              <p class="panel-label">The brief</p>
+              <p>${escapeHtml(project.problem)}</p>
+            </div>
+            <div class="panel-block">
+              <p class="panel-label">What I built</p>
+              <p>${escapeHtml(project.approach)}</p>
+            </div>
+            <div class="panel-block">
+              <p class="panel-label">Included</p>
+              <ul class="panel-list">
+                ${project.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <div class="panel-side">
+            <dl class="spec-list">
+              <div><dt>Type</dt><dd>${escapeHtml(project.type)}</dd></div>
+              <div><dt>Stack</dt><dd>${escapeHtml(project.tech.join(" · "))}</dd></div>
+              <div><dt>Screens</dt><dd>${escapeHtml(project.screens)}</dd></div>
+              <div><dt>Status</dt><dd>${escapeHtml(project.status)}</dd></div>
+            </dl>
+            <p class="panel-note">Self-initiated build. No client, no live link, no invented results.</p>
           </div>
         </div>
       </article>
-    `).join("");
-    // trigger reveal
-    requestAnimationFrame(() => {
-      $$(".project-card.reveal", grid).forEach((el, i) => {
-        setTimeout(() => el.classList.add("in"), i * 60);
-      });
-    });
-    // click handlers
-    $$(".view-project", grid).forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openProject(btn.dataset.id);
-      });
-    });
-    $$(".project-card", grid).forEach(card => {
-      card.addEventListener("click", (e) => {
-        if (e.target.closest("a, button")) return;
-        openProject(card.dataset.id);
-      });
-    });
+    `;
   }
 
-  function categoryLabel(c) {
-    const map = { business: "Business", landing: "Landing Page", ecommerce: "E-commerce", portfolio: "Portfolio", experiment: "UI Experiment" };
-    return map[c] || c;
+  function renderProjects(filter) {
+    const list = $("#projectList");
+    const empty = $("#emptyState");
+    if (!list) return;
+
+    const matches = filter === "all" ? projects : projects.filter((p) => p.category === filter);
+
+    if (matches.length === 0) {
+      list.innerHTML = "";
+      if (empty) empty.hidden = false;
+      return;
+    }
+
+    if (empty) empty.hidden = true;
+    list.innerHTML = matches.map((project, index) => projectMarkup(project, index)).join("");
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion) {
+      $$(".project", list).forEach((el) => el.classList.add("reveal"));
+      observeReveals(list);
+    } else {
+      $$(".project", list).forEach((el) => el.classList.add("is-in"));
+    }
+
+    $$(".project-toggle", list).forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        // accordion: close any open panel
+        $$(".project-toggle", list).forEach((other) => {
+          if (other === button) return;
+          other.setAttribute("aria-expanded", "false");
+          const otherPanel = document.getElementById(other.getAttribute("aria-controls"));
+          if (otherPanel) otherPanel.hidden = true;
+        });
+
+        button.setAttribute("aria-expanded", String(!isOpen));
+        if (panel) panel.hidden = isOpen;
+      });
+    });
+
+    if (empty) empty.hidden = true;
+  }
+
+  function setupCounts() {
+    const counts = { all: projects.length };
+    projects.forEach((project) => {
+      counts[project.category] = (counts[project.category] || 0) + 1;
+    });
+
+    $$("[data-count]").forEach((node) => {
+      const value = counts[node.dataset.count] || 0;
+      node.textContent = pad(value);
+    });
   }
 
   function setupFilters() {
     const bar = $("#filterBar");
     if (!bar) return;
-    bar.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      $$(".filter-btn", bar).forEach(b => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      renderProjects(btn.dataset.filter);
+
+    bar.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter");
+      if (!button) return;
+
+      $$(".filter", bar).forEach((item) => item.setAttribute("aria-pressed", "false"));
+      button.setAttribute("aria-pressed", "true");
+      renderProjects(button.dataset.filter);
+      observeReveals($("#projectList"));
     });
   }
 
   /* ============================================================
-     Modal case study
-     ============================================================ */
-  function openProject(id) {
-    const p = projects.find(x => x.id === id);
-    if (!p) return;
-    const modal = $("#projectModal");
-    const content = $("#modalContent");
-    if (!modal || !content) return;
-    content.innerHTML = `
-      <span class="modal-badge">${escapeHtml(p.badge)}</span>
-      <p class="modal-cat">${escapeHtml(categoryLabel(p.category))}</p>
-      <h2 id="modalTitle">${escapeHtml(p.title)}</h2>
-      <div class="modal-hero"><div class="modal-hero-fallback">${escapeHtml(p.title.charAt(0))}</div></div>
-      <div class="modal-section">
-        <h3>Overview</h3>
-        <p>${escapeHtml(p.overview)}</p>
-      </div>
-      <div class="modal-section">
-        <h3>Problem / Goal</h3>
-        <p>${escapeHtml(p.problem)}</p>
-      </div>
-      <div class="modal-section">
-        <h3>Design Approach</h3>
-        <p>${escapeHtml(p.approach)}</p>
-      </div>
-      <div class="modal-section">
-        <h3>Features</h3>
-        <ul>${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul>
-      </div>
-      <div class="modal-section">
-        <h3>Responsive Design</h3>
-        <p>${escapeHtml(p.responsive)}</p>
-      </div>
-      <div class="modal-section">
-        <h3>Technologies Used</h3>
-        <div class="modal-tech">${p.tech.map(t => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}</div>
-      </div>
-      <div class="modal-actions">
-        ${p.live ? `<a class="btn btn-primary" href="${escapeAttr(p.live)}" target="_blank" rel="noopener">Live Website</a>` : `<span class="btn btn-ghost" style="opacity:0.6;cursor:default;">Live link not available</span>`}
-        <button class="btn btn-ghost" id="modalBack">Back to portfolio</button>
-      </div>
-    `;
-    lastFocused = document.activeElement;
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    $("#modalBack").addEventListener("click", closeModal);
-    const closeBtn = $("#modalClose");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeModal() {
-    const modal = $("#projectModal");
-    if (!modal) return;
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
-    lastFocused = null;
-  }
-
-  function setupModal() {
-    const close = $("#modalClose");
-    const backdrop = $("#modalBackdrop");
-    if (close) close.addEventListener("click", closeModal);
-    if (backdrop) backdrop.addEventListener("click", closeModal);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-  }
-
-  /* ============================================================
-     Nav
+     Navigation
      ============================================================ */
   function setupNav() {
     const toggle = $("#navToggle");
-    const links = $("#navLinks");
-    if (toggle && links) {
-      toggle.addEventListener("click", () => {
-        const open = links.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-      $$("#navLinks a").forEach(a => {
-        a.addEventListener("click", () => {
-          links.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-    // smooth anchor scroll with header offset
-    $$('a[href^="#"]').forEach(a => {
-      a.addEventListener("click", (e) => {
-        const id = a.getAttribute("href");
-        if (!id || id === "#") return;
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        const headerH = $(".site-header") ? $(".site-header").offsetHeight : 0;
-        const top = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
-        window.scrollTo({ top, behavior: "smooth" });
-      });
+    const nav = $("#navLinks");
+    if (!toggle || !nav) return;
+
+    const close = () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = !nav.classList.contains("open");
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+
+    $$("a", nav).forEach((link) => link.addEventListener("click", close));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        close();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!nav.classList.contains("open")) return;
+      if (nav.contains(event.target) || toggle.contains(event.target)) return;
+      close();
     });
   }
 
+  function setupScrollSpy() {
+    const links = $$("#navLinks a");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+
+    const targets = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => {
+            const active = link.getAttribute("href") === `#${entry.target.id}`;
+            if (active) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    targets.forEach((section) => observer.observe(section));
+  }
+
   /* ============================================================
-     Reveal on scroll
+     Scroll reveal — one subtle pattern, opt-out friendly
      ============================================================ */
-  function setupReveal() {
-    const els = $$(".reveal");
+  let revealObserver = null;
+
+  function observeReveals(root) {
+    const scope = root || document;
+    const elements = $$(".reveal", scope).filter((el) => !el.classList.contains("is-in"));
+    if (!elements.length) return;
+
     if (!("IntersectionObserver" in window)) {
-      els.forEach(e => e.classList.add("in"));
+      elements.forEach((el) => el.classList.add("is-in"));
       return;
     }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    els.forEach(el => io.observe(el));
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+    }
+
+    elements.forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index, 4) * 45}ms`;
+      revealObserver.observe(el);
+    });
+  }
+
+  function setupReveal() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    revealTargets().forEach((el) => el.classList.add("reveal"));
+    $$("#projectList .project").forEach((el) => el.classList.add("reveal"));
+    observeReveals(document);
+
+    // Safety net: nothing stays invisible if the observer never fires.
+    window.setTimeout(() => {
+      $$(".reveal").forEach((el) => el.classList.add("is-in"));
+    }, 2500);
   }
 
   /* ============================================================
-     Contact form validation
+     Footer
      ============================================================ */
-  function setupForm() {
-    const form = $("#contactForm");
-    if (!form) return;
-    const status = $("#formStatus");
-    const btn = $("#submitBtn");
-    const btnText = btn.querySelector(".btn-text");
-    const spinner = btn.querySelector(".btn-spinner");
+  function setupYear() {
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+  }
 
-    function showError(id, msg) {
-      const el = $("#" + id);
-      if (el) el.textContent = msg;
-    }
-    function clearErrors() {
-      ["nameError", "emailError", "projectTypeError", "detailsError"].forEach(id => showError(id, ""));
-    }
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors();
-      let ok = true;
-      const name = $("#name").value.trim();
-      const email = $("#email").value.trim();
-      const type = $("#projectType").value;
-      const details = $("#details").value.trim();
-
-      if (!name) { showError("nameError", "Please enter your name."); ok = false; }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("emailError", "Please enter a valid email."); ok = false; }
-      if (!type) { showError("projectTypeError", "Please select a project type."); ok = false; }
-      if (!details || details.length < 10) { showError("detailsError", "Please add at least a few details."); ok = false; }
-
-      if (!ok) return;
-
-      // No backend configured — show honest message
-      btn.disabled = true;
-      btnText.hidden = true;
-      spinner.hidden = false;
-      const endpoint = form.getAttribute("action") || "";
-      if (endpoint.indexOf("YOUR_FORM_ID") !== -1) {
-        btn.disabled = false;
-        btnText.hidden = false;
-        spinner.hidden = true;
-        if (status) {
-          status.textContent = "The form isn't connected yet — please email me directly at rjmiftahul3@gmail.com.";
-          status.className = "form-status error";
-        }
-        return;
-      }
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: new FormData(form)
-      }).then((res) => {
-        btn.disabled = false;
-        btnText.hidden = false;
-        spinner.hidden = true;
-        if (res.ok) {
-          if (status) { status.textContent = "Thanks! Your message was sent. I'll get back to you soon."; status.className = "form-status success"; }
-          form.reset();
-        } else {
-          if (status) { status.textContent = "Something went wrong. Please email me directly."; status.className = "form-status error"; }
-        }
-      }).catch(() => {
-        btn.disabled = false;
-        btnText.hidden = false;
-        spinner.hidden = true;
-        if (status) { status.textContent = "Network error. Please email me directly."; status.className = "form-status error"; }
-      });
+  function setupBackToTop() {
+    const button = $("#backToTop");
+    if (!button) return;
+    button.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const brand = $(".brand");
+      if (brand) brand.focus({ preventScroll: true });
     });
   }
 
   /* ============================================================
-     Back to top
+     Init
      ============================================================ */
-  function setupBackToTop() {
-    const btn = $("#backToTop");
-    if (!btn) return;
-    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  function init() {
+    setupYear();
+    setupCounts();
+    renderProjects("all");
+    setupFilters();
+    setupNav();
+    setupScrollSpy();
+    setupReveal();
+    observeReveals($("#projectList"));
+    setupBackToTop();
   }
-
-  /* ============================================================
-     Utils
-     ============================================================ */
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function escapeAttr(s) { return escapeHtml(s); }
 
   document.addEventListener("DOMContentLoaded", init);
 })();

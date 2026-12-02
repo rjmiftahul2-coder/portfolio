@@ -1,60 +1,61 @@
-# Synchron X MWD — Freelance Web Developer Portfolio
+# Synchron X MWD — Independent Web Developer
 
-A premium, responsive portfolio website for a freelance web developer. Built with plain HTML, CSS, and JavaScript — no build step required.
+A static portfolio for an independent web developer. Plain HTML, CSS and JavaScript — no build step,
+no framework, no dependencies beyond three Google Fonts.
 
-## Features
+## Design direction
 
-- Dark, premium aesthetic with electric-lime accent
-- Sticky responsive navbar with mobile menu
-- Hero with availability badge (editable)
-- Project gallery with category filtering and modal case studies
-- Services, About, Skills & Workflow, FAQ sections
-- Contact form with validation (ready to connect to a real email service)
-- Scroll-reveal animations respecting `prefers-reduced-motion`
-- Accessible: semantic HTML, keyboard navigation, focus states, ARIA
-- SEO-friendly meta tags
+Warm paper (`#f2efe8`), ink (`#15140f`) and a single vermilion accent (`#b23a22`). Instrument Serif for
+display type, Archivo for body text, IBM Plex Mono for labels and metadata. Hairline rules and editorial
+columns instead of rounded cards; one dark full-bleed band for services and the footer.
+
+## Sections
+
+- **Hero** — headline, positioning, primary and secondary actions, and an "at a glance" spec table.
+- **Work** — five self-initiated concept projects in an index list. Each row expands into the brief,
+  the build, what it includes, and a spec list. Filters show real counts.
+- **Services** — five services on the dark band, each with what you get and what is included.
+- **About** — working approach, honest note on AI-assisted development, and a facts table.
+- **Process** — five phases with the quality check performed in each.
+- **FAQ** — five native `details` items.
+- **Contact** — email-first. No form, because no form backend is configured; the primary action opens a
+  pre-filled email draft. GitHub link included.
+- **Footer** — wordmark, section links, back-to-top.
 
 ## Project structure
 
 ```
 .
-├── index.html    # All markup and sections
-├── styles.css    # Design system + responsive styles
-├── script.js     # Project data + interactivity
-└── README.md
+├── index.html    # Markup for every section
+├── styles.css    # Design tokens, layout, responsive rules
+├── script.js     # Project data + filtering, accordion, nav, scroll spy, reveals
+├── favicon.svg   # Ink square with paper wordmark and accent block
+├── manifest.json # Sites deploy manifest
+├── worker.js     # Static asset worker
+└── public/       # Deploy source (copies of the three site files + favicon)
 ```
 
-## Customizing
-
-### Brand / name
-Brand: Synchron X MWD. Logo initials: SX. Update in `index.html` if rebranding.
+## Editing content
 
 ### Projects
-Edit the `projects` array at the top of `script.js`. Each entry supports: `id`, `title`, `category`, `badge`, `description`, `tech`, `overview`, `problem`, `approach`, `features`, `responsive`, `live`. Categories: `business`, `landing`, `ecommerce`, `portfolio`, `experiment`.
 
-Mark demo projects with a clear `badge` (e.g. "Concept Project") so they aren't mistaken for real client work.
+Edit the `projects` array at the top of `script.js`. Fields: `id`, `title`, `category`, `type`, `tag`,
+`status`, `problem`, `approach`, `features`, `tech`, `screens`. Categories: `business`, `landing`,
+`ecommerce`, `portfolio`, `experiment` (they drive the filter row and its counts).
 
-### Skills
-Edit the `skills` array in `script.js`. Only list skills you actually use.
+Concept builds must keep a `status` and the panel note stating they are not client work. Only set a live
+link if the project actually has one — the current template does not render live links.
 
-### Availability badge
-In `script.js`, set `isAvailable = false` to hide the availability claim, or edit `availabilityLabel`.
+### Services, process, FAQ
 
-### Contact links
-Replace email, Fiverr, and GitHub URLs in `index.html`.
+These are static markup in `index.html`. Keep the copy specific; remove anything you cannot stand behind.
 
-### Contact form (email)
-The form validates but does not send until connected. To enable real email delivery, choose one:
+### Contact
 
-- **Formspree**: create a form at formspree.io, then change the form `action` to your endpoint and add `method="POST"`.
-- **Web3Forms**: get an access key, add a hidden `access_key` input.
-- **EmailJS**: follow their JS SDK setup.
-
-Remove the honest "not connected" message in `script.js` once configured.
+The site uses `mailto:` only. To add a real form later, choose a provider (Formspree, Web3Forms, etc.),
+add the form markup back, configure the endpoint, and test a real submission before claiming it works.
 
 ## Running locally
-
-No build step. Serve the folder with any static server:
 
 ```bash
 python3 -m http.server 8000
@@ -66,10 +67,5 @@ Then open http://localhost:8000.
 
 ## Deployment
 
-This is a static site — deploy to Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
-
-For Vercel: import the GitHub repo; framework preset "Other"; no build command; output directory `.`.
-
-## License
-
-Personal use. Replace content with your own.
+Static output. The Freebuff Sites manifest deploys `public/` with a pass-through worker. Any static host
+(Cloudflare Pages, Netlify, Vercel, GitHub Pages) works too — publish the three files plus `favicon.svg`.

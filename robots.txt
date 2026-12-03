@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://synchron-x-mwd-portfolio-0p2z7f-preview.freebuff.site/sitemap.xml

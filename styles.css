@@ -258,8 +258,10 @@ ol {
 
 .nav-toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   gap: 6px;
   border: 1px solid var(--line);
@@ -468,8 +470,10 @@ ol {
 }
 
 .orbit-arrow {
-  width: 34px;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   color: var(--muted);
@@ -2118,6 +2122,96 @@ ol {
   .section-title {
     font-size: 1.78rem;
   }
+}
+
+/* ---------- contact form --------------------------------- */
+
+.contact-form {
+  margin-top: clamp(30px, 4vw, 44px);
+  border: 1px solid var(--line-soft);
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--bg-soft);
+  max-width: 720px;
+}
+
+.contact-form-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.form-row .req {
+  color: var(--blue-soft);
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: border-color 0.2s var(--ease);
+  min-height: 44px;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: #f08080;
+  margin-top: 2px;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.form-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.form-status.is-success {
+  color: var(--blue-soft);
+}
+
+.form-status.is-error {
+  color: #f08080;
 }
 
 /* ---------- motion preferences ---------------------------- */

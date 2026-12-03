@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#05080F"/>
-  <path d="M0 64V40L64 16v24z" fill="#2E4DE8" opacity="0.85"/>
-  <path d="M40 6l3.4 9.6L53 19l-9.6 3.4L40 32l-3.4-9.6L27 19l9.6-3.4z" fill="#7D93F5" opacity="0.9"/>
-  <text x="15" y="47" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#FFFFFF">S</text>
-</svg>
